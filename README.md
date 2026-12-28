@@ -141,9 +141,9 @@ VIP Bus Fare: GH₵90.00
 
 ### Employee Payroll System
 
-I used an employee payroll system to demonstrate polymorphism.
+I created an employee payroll system to demonstrate polymorphism.
 
-The `Employee` class is the parent class, with `Manager`, `Developer`, and `Intern` as its subclasses.
+The `Employee` class is the parent class. The program also uses `HourlyEmployee`, `CommissionEmployee`, and `Intern` to represent different employee types.
 
 ### Method Overloading
 
@@ -153,9 +153,9 @@ Java determines which version to call based on the arguments passed to it.
 
 ### Method Overriding
 
-I also demonstrated runtime polymorphism through method overriding. Each employee subclass provides its own implementation of inherited methods.
+I demonstrated runtime polymorphism through method overriding. Different employee types provide their own implementations of inherited methods.
 
-I used an `Employee` array to store different employee objects. This allows the program to call the correct overridden method depending on the actual object stored in the array.
+I used an `Employee` array to store different employee objects. This allows Java to call the appropriate overridden method based on the actual object.
 
 ### Test Results
 
@@ -163,16 +163,24 @@ The program tests employee pay calculations, bonus calculations, and employee de
 
 ```text
 STAFF PAYROLL
-=============
+==============================
+Staff ID: EMP001 | Name: Ama Mensah | Role: Salaried | Pay: GHS 5000.00
+Staff ID: EMP002 | Name: Kojo Asare | Role: Hourly | Pay: GHS 4750.00
+Staff ID: EMP003 | Name: Akua Boateng | Role: Commission | Pay: GHS 3500.00
+Staff ID: EMP004 | Name: Yaw Owusu | Role: Intern | Pay: GHS 1200.00
 
-[Replace this line with the exact payroll output from your terminal.]
-
-TOTAL PAYROLL: GHS 14450.00
+TOTAL PAYROLL
+GHS 14450.00
 
 BONUS CALCULATIONS
-==================
-Manager Bonus: GHS 500.00
-Developer Bonus: GHS 750.00
+Default 10% bonus: GHS 500.00
+Custom 15% bonus: GHS 750.00
+
+EMPLOYEE DESCRIPTIONS
+Ama Mensah is on a fixed amount.
+Kojo Asare worked 180.0 hours.
+Akua Boateng made sales worth GHS 15000.0.
+Yaw Owusu is on a fixed amount.
 ```
 
 ---
@@ -253,7 +261,7 @@ The test classes for the other questions are:
 |---|---|
 | Q1 | `MobileMoneyWalletTest` |
 | Q2 | `VehicleTest` |
-| Q3 | `EmployeeTest` |
+| Q3 | `PayrollTest` |
 | Q4 | `NotificationTest` |
 
 Run the commands from inside the corresponding question folder.
