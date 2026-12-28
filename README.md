@@ -84,6 +84,7 @@ public final String getRegistrationNumber() {
   overridden method is final
 1 error
 
+
 ### Test Output
 
 The VehicleTest class was used to test one object of each vehicle type for a 20 km trip.
@@ -138,3 +139,73 @@ GHS 14450.00
 BONUS CALCULATIONS
 Default 10% bonus: GHS 500.00
 Custom 15% bonus: GHS 750.00
+
+## Q4 - Abstraction: Student Notification Service
+
+### Implementation
+
+The Notification class is an abstract class that provides common properties and methods for all notification types. It contains the recipient and message fields, getters, and the abstract methods `getChannel()`, `isValidRecipient()`, and `getCost()`.
+
+The `Schedulable` interface defines the `schedule()` method. SMS and Email notifications implement this interface, while Push notifications do not.
+
+The three notification types are:
+- SmsNotification: Validates Ghanaian phone numbers and charges GHS 0.05 per 160 characters or part thereof.
+- EmailNotification: Validates email addresses and sends notifications free of charge.
+- PushNotification: Validates tokens beginning with `tok_` and sends notifications free of charge.
+
+NotificationService manages notifications using an `ArrayList`. It sends all notifications, calculates the total cost of valid notifications, and schedules only valid notifications that implement `Schedulable`.
+
+### How to Run
+
+```bash
+cd q4-abstraction
+javac *.java
+java NotificationTest
+```
+
+### Test Output
+
+```text
+SENDING NOTIFICATIONS
+==============================
+Channel: SMS | Recipient: 0241234567 | Message: Your account has been credited... | Cost: GHS 0.05
+Channel: Email | Recipient: student@example.com | Message: Your assignment submission was... | Cost: GHS 0.00
+Channel: Push Notification | Recipient: tok_1234567890 | Message: You have a new notification. | Cost: GHS 0.00
+Failed to send: Invalid recipient.
+Channel: SMS | Recipient: 0201234567 | Message: This is a very long SMS messag... | Cost: GHS 0.10
+
+TOTAL NOTIFICATION COST: GHS 0.15
+
+SCHEDULING NOTIFICATIONS
+==============================
+SMS to 0241234567 scheduled for 2027-01-05 09:00
+Email to student@example.com scheduled for 2027-01-05 09:00
+SMS to 0201234567 scheduled for 2027-01-05 09:00
+```
+
+### Why is Notification an Abstract Class?
+
+Notification is abstract because it represents a general notification and should not be instantiated directly. Different notification types provide their own implementations of its abstract methods.
+
+### Why is Schedulable an Interface?
+
+Schedulable is an interface because it defines a capability that different classes can implement. SMS and Email notifications can be scheduled, but Push notifications are not required to support scheduling.
+
+### Compiler Error: Attempting to Instantiate an Abstract Class
+
+I temporarily added the following statement inside the main method of NotificationTest:
+
+```java
+Notification test = new Notification("0241234567", "Hello");
+```
+
+The compiler produced this error:
+
+```text
+NotificationTest.java:8: error: Notification is abstract; cannot be instantiated
+        Notification test = new Notification("0241234567", "Hello");
+                            ^
+1 error
+```
+
+This error occurs because an abstract class cannot be instantiated directly. It is designed to serve as a parent class for other classes that provide implementations of its abstract methods.
