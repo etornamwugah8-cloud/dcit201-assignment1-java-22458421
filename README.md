@@ -100,3 +100,41 @@ Fare for 20.0 km: GH₵50.00
 
 Reg: GA-3456-24 | Capacity: 30 | Company: VIP Jeoun | Wi-Fi: Yes
 Fare for 20.0 km: GH₵90.00
+
+
+
+## Question 3: Polymorphism (Staff Payroll)
+
+### Compile-time Polymorphism
+
+Compile-time polymorphism is demonstrated through method overloading in the Payroll class. The calculateBonus() method has two versions:
+
+1. calculateBonus(Employee e) calculates a default bonus of 10%.
+2. calculateBonus(Employee e, double percent) calculates a bonus using a percentage supplied by the user.
+
+Java determines which method to call based on the arguments provided.
+
+### Runtime Polymorphism
+
+Runtime polymorphism is demonstrated through method overriding. HourlyEmployee, CommissionEmployee and Intern inherit from Employee and provide their own implementations of methods such as calculatePay() and getRole().
+
+The PayrollTest class stores all four employee types in a single Employee[] array. When calculatePay(), getRole() and toString() are called, Java uses the actual object's class to determine which overridden method to execute.
+
+This is why each employee displays the correct role and pay even though the array type is Employee.
+
+### Test Output
+
+```text
+STAFF PAYROLL
+==============================
+Staff ID: EMP001 | Name: Ama Mensah | Role: Salaried | Pay: GHS 5000.00
+Staff ID: EMP002 | Name: Kojo Asare | Role: Hourly | Pay: GHS 4750.00
+Staff ID: EMP003 | Name: Akua Boateng | Role: Commission | Pay: GHS 3500.00
+Staff ID: EMP004 | Name: Yaw Owusu | Role: Intern | Pay: GHS 1200.00
+
+TOTAL PAYROLL
+GHS 14450.00
+
+BONUS CALCULATIONS
+Default 10% bonus: GHS 500.00
+Custom 15% bonus: GHS 750.00
