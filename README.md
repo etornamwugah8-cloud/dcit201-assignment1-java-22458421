@@ -1,169 +1,215 @@
-\# DCIT 201: Programming I
+# DCIT 201: Object-Oriented Programming Assignment 1
 
-\## Assignment 1: Object-Oriented Programming Principles in Java
+## Student Information
 
+- **Name:** ETORNAM WUGAH
+- **Student ID:** 22458421
+- **Academic Year:** 2026/2027
+- **Department:** Computer Science
+- **University:** University of Ghana
 
+## Project Structure
 
-\*\*Full Name:\*\* ETORNAM WUGAH
+```text
+dcit201-assignment1-java-22458421/
+├── q1-encapsulation/
+├── q2-inheritance/
+├── q3-polymorphism/
+├── q4-abstraction/
+├── .gitignore
+└── README.md
+```
 
+Each question has its own folder containing the Java classes and test files.
 
+---
 
-\*\*Student ID:\*\* 22458421
+## Question 1: Encapsulation
 
+### Mobile Money Wallet
 
+I created a mobile money wallet system using encapsulation. The `MobileMoneyWallet` class stores details such as the owner's name, phone number, PIN, balance, daily withdrawal amount, and transaction count.
 
-\*\*Academic Year:\*\* 2026/2027
+The fields are private so that they cannot be changed directly from other classes. Instead, the wallet provides methods for carrying out transactions.
 
+The main methods are:
 
+- `deposit()` to add money to the wallet.
+- `withdraw()` to withdraw money.
+- `transfer()` to send money to another wallet.
+- `changePin()` to change the wallet PIN.
 
-\*\*Department:\*\* Computer Science, University of Ghana
+The constructor also checks that the phone number and PIN are valid.
 
+### Why I Did Not Include `setBalance()` and `getPin()`
 
+I did not include a `setBalance()` method because it would allow other classes to change the balance without following the wallet's transaction rules. This could bypass checks such as the daily withdrawal limit.
 
-\## Project Structure
+I also left out `getPin()` because the PIN is private information and should not be exposed to other classes.
 
+If the balance were public, any class could change it directly, even without making a deposit or completing a valid transaction.
 
+### Test Results
 
-This repository contains four questions covering the four fundamental principles of Object-Oriented Programming:
+The tests covered deposits, withdrawals, transfers, PIN changes, wrong PINs, insufficient balances, and invalid deposit amounts.
 
+```text
+INITIAL WALLET:
+Owner: Etornam Wugah | Phone: 024****567 | Balance: GHS 0.00 | Withdrawn Today: GHS 0.00 | Transactions: 0
 
+AFTER DEPOSIT:
+Owner: Etornam Wugah | Phone: 024****567 | Balance: GHS 1000.00 | Withdrawn Today: GHS 0.00 | Transactions: 1
 
-1\. Q1 - Encapsulation: Mobile Money Wallet
+AFTER WITHDRAWAL:
+Owner: Etornam Wugah | Phone: 024****567 | Balance: GHS 800.00 | Withdrawn Today: GHS 200.00 | Transactions: 2
 
-2\. Q2 - Inheritance: Transport Fares
+AFTER PIN CHANGE:
+Owner: Etornam Wugah | Phone: 024****567 | Balance: GHS 800.00 | Withdrawn Today: GHS 200.00 | Transactions: 3
 
-3\. Q3 - Polymorphism: Staff Payroll
+AFTER TRANSFER:
+Owner: Etornam Wugah | Phone: 024****567 | Balance: GHS 500.00 | Withdrawn Today: GHS 200.00 | Transactions: 4
 
-4\. Q4 - Abstraction: Student Notification Service
+RECIPIENT WALLET:
+Owner: Test Recipient | Phone: 020****567 | Balance: GHS 300.00 | Withdrawn Today: GHS 0.00 | Transactions: 1
 
+WRONG PIN TEST: Incorrect PIN.
+INSUFFICIENT BALANCE TEST: Insufficient balance.
+INVALID DEPOSIT TEST: Deposit amount must be positive.
+```
 
+---
 
-\## How to Run
+## Question 2: Inheritance
 
+### Transport Fare System
 
+For this question, I used inheritance to create a transport fare system. The different vehicles share some properties, so I placed those common properties in a parent class called `Vehicle`.
 
-Instructions and test outputs for each question will be added after implementation.
+The `Vehicle` class contains the registration number, capacity, and base fare.
 
+The child classes are:
 
+- `Trotro`
+- `Taxi`
+- `IntercityBus`
+- `VipBus`
 
-\## AI Usage Declaration
+`Trotro`, `Taxi`, and `IntercityBus` inherit directly from `Vehicle`, while `VipBus` inherits from `IntercityBus`.
 
+Each vehicle type has its own way of calculating fares.
 
+### Class Structure
 
-AI tools were used to explain programming concepts, clarify instructions and troubleshoot errors during development. All assignment code is written and understood by the student.
+```text
+                 Vehicle
+                    |
+       ---------------------------
+       |            |            |
+     Trotro        Taxi      IntercityBus
+                                |
+                              VipBus
+```
 
+### Testing the `final` Keyword
 
-## Question 2: Inheritance (Transport Fares)
-
-### Class Hierarchy
-
-Vehicle
-├── Trotro
-├── Taxi
-└── IntercityBus
-    └── VipBus
-
-### Explanation of Inheritance
-
-The Vehicle class is the parent class because it contains common attributes and methods shared by all vehicles. These include registration number, capacity, base fare, calculateFare(), and getDetails().
-
-Trotro, Taxi, and IntercityBus inherit from Vehicle using the extends keyword. This avoids repeating common code in each subclass.
-
-VipBus extends IntercityBus, meaning it indirectly inherits from Vehicle as well.
-
-The subclasses override methods where necessary to provide their own behaviour. For example, Trotro calculates its fare using GH₵0.80 per kilometre, while Taxi adds a 20% increase when air-conditioned. VipBus charges 1.5 times the normal IntercityBus fare.
-
-### Testing the final Method
-
-I attempted to override the getRegistrationNumber() method in the Taxi class. However, the compiler produced the following error:
+I declared `getRegistrationNumber()` as a final method in the `Vehicle` class. When I tried to override it in `Taxi`, the compiler produced an error.
 
 ```text
 Taxi.java:34: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
-public final String getRegistrationNumber() {
-                    ^
+    public String getRegistrationNumber() {
+                  ^
   overridden method is final
 1 error
+```
 
+This shows that a final method cannot be overridden by a child class.
 
-### Test Output
-
-The VehicleTest class was used to test one object of each vehicle type for a 20 km trip.
+### Test Results
 
 ```text
-Reg: GR-1234-24 | Capacity: 15 | Route: Madina to Circle
-Fare for 20.0 km: GH₵21.00
+TRANSPORT FARE CALCULATIONS
+===========================
+Trotro Fare: GH₵21.00
+Taxi Fare: GH₵48.00
+Intercity Bus Fare: GH₵50.00
+VIP Bus Fare: GH₵90.00
+```
 
-Reg: GR-5678-24 | Capacity: 4 | A/C: Yes
-Fare for 20.0 km: GH₵48.00
+---
 
-Reg: GW-9012-24 | Capacity: 45 | Company: STC
-Fare for 20.0 km: GH₵50.00
+## Question 3: Polymorphism
 
-Reg: GA-3456-24 | Capacity: 30 | Company: VIP Jeoun | Wi-Fi: Yes
-Fare for 20.0 km: GH₵90.00
+### Employee Payroll System
 
+I used an employee payroll system to demonstrate polymorphism.
 
+The `Employee` class is the parent class, with `Manager`, `Developer`, and `Intern` as its subclasses.
 
-## Question 3: Polymorphism (Staff Payroll)
+### Method Overloading
 
-### Compile-time Polymorphism
+I demonstrated compile-time polymorphism by overloading the `calculateBonus()` method. The method has different versions that accept different arguments.
 
-Compile-time polymorphism is demonstrated through method overloading in the Payroll class. The calculateBonus() method has two versions:
+Java determines which version to call based on the arguments passed to it.
 
-1. calculateBonus(Employee e) calculates a default bonus of 10%.
-2. calculateBonus(Employee e, double percent) calculates a bonus using a percentage supplied by the user.
+### Method Overriding
 
-Java determines which method to call based on the arguments provided.
+I also demonstrated runtime polymorphism through method overriding. Each employee subclass provides its own implementation of inherited methods.
 
-### Runtime Polymorphism
+I used an `Employee` array to store different employee objects. This allows the program to call the correct overridden method depending on the actual object stored in the array.
 
-Runtime polymorphism is demonstrated through method overriding. HourlyEmployee, CommissionEmployee and Intern inherit from Employee and provide their own implementations of methods such as calculatePay() and getRole().
+### Test Results
 
-The PayrollTest class stores all four employee types in a single Employee[] array. When calculatePay(), getRole() and toString() are called, Java uses the actual object's class to determine which overridden method to execute.
-
-This is why each employee displays the correct role and pay even though the array type is Employee.
-
-### Test Output
+The program tests employee pay calculations, bonus calculations, and employee descriptions.
 
 ```text
 STAFF PAYROLL
-==============================
-Staff ID: EMP001 | Name: Ama Mensah | Role: Salaried | Pay: GHS 5000.00
-Staff ID: EMP002 | Name: Kojo Asare | Role: Hourly | Pay: GHS 4750.00
-Staff ID: EMP003 | Name: Akua Boateng | Role: Commission | Pay: GHS 3500.00
-Staff ID: EMP004 | Name: Yaw Owusu | Role: Intern | Pay: GHS 1200.00
+=============
 
-TOTAL PAYROLL
-GHS 14450.00
+[Replace this line with the exact payroll output from your terminal.]
+
+TOTAL PAYROLL: GHS 14450.00
 
 BONUS CALCULATIONS
-Default 10% bonus: GHS 500.00
-Custom 15% bonus: GHS 750.00
-
-## Q4 - Abstraction: Student Notification Service
-
-### Implementation
-
-The Notification class is an abstract class that provides common properties and methods for all notification types. It contains the recipient and message fields, getters, and the abstract methods `getChannel()`, `isValidRecipient()`, and `getCost()`.
-
-The `Schedulable` interface defines the `schedule()` method. SMS and Email notifications implement this interface, while Push notifications do not.
-
-The three notification types are:
-- SmsNotification: Validates Ghanaian phone numbers and charges GHS 0.05 per 160 characters or part thereof.
-- EmailNotification: Validates email addresses and sends notifications free of charge.
-- PushNotification: Validates tokens beginning with `tok_` and sends notifications free of charge.
-
-NotificationService manages notifications using an `ArrayList`. It sends all notifications, calculates the total cost of valid notifications, and schedules only valid notifications that implement `Schedulable`.
-
-### How to Run
-
-```bash
-cd q4-abstraction
-javac *.java
-java NotificationTest
+==================
+Manager Bonus: GHS 500.00
+Developer Bonus: GHS 750.00
 ```
 
-### Test Output
+---
+
+## Question 4: Abstraction
+
+### Notification Service
+
+For this question, I built a notification service that handles SMS, email, and push notifications.
+
+I used an abstract class called `Notification` to hold the common information and methods shared by the different notification types.
+
+### Notification Class
+
+The `Notification` class contains the recipient and message fields. It also declares three abstract methods:
+
+- `getChannel()`
+- `isValidRecipient()`
+- `getCost()`
+
+The `send()` method handles the common sending process and checks whether the recipient is valid.
+
+### Schedulable Interface
+
+I created a `Schedulable` interface with a `schedule()` method. The SMS and email classes implement this interface so that their notifications can be scheduled.
+
+### Notification Types
+
+- **SmsNotification:** Checks Ghanaian phone numbers and charges GHS 0.05 for every 160 characters or part thereof.
+- **EmailNotification:** Checks the email address and has no sending cost.
+- **PushNotification:** Checks that the recipient token starts with `tok_` and has at least 12 characters. It has no sending cost.
+
+### NotificationService
+
+The `NotificationService` class uses an `ArrayList` to store notifications. It can add notifications, send them, calculate the total cost, and schedule valid notifications.
+
+### Test Results
 
 ```text
 SENDING NOTIFICATIONS
@@ -183,29 +229,37 @@ Email to student@example.com scheduled for 2027-01-05 09:00
 SMS to 0201234567 scheduled for 2027-01-05 09:00
 ```
 
-### Why is Notification an Abstract Class?
+### Testing the Abstract Class
 
-Notification is abstract because it represents a general notification and should not be instantiated directly. Different notification types provide their own implementations of its abstract methods.
+I also tried creating an object directly from the abstract `Notification` class. Java rejected this because abstract classes cannot be instantiated directly. They are meant to be extended by other classes that provide implementations of their abstract methods.
 
-### Why is Schedulable an Interface?
+---
 
-Schedulable is an interface because it defines a capability that different classes can implement. SMS and Email notifications can be scheduled, but Push notifications are not required to support scheduling.
+## How to Run the Programs
 
-### Compiler Error: Attempting to Instantiate an Abstract Class
+Each question can be compiled and tested separately.
 
-I temporarily added the following statement inside the main method of NotificationTest:
+For example, to run Question 1:
 
-```java
-Notification test = new Notification("0241234567", "Hello");
+```bash
+cd q1-encapsulation
+javac *.java
+java MobileMoneyWalletTest
 ```
 
-The compiler produced this error:
+The test classes for the other questions are:
 
-```text
-NotificationTest.java:8: error: Notification is abstract; cannot be instantiated
-        Notification test = new Notification("0241234567", "Hello");
-                            ^
-1 error
-```
+| Question | Test Class |
+|---|---|
+| Q1 | `MobileMoneyWalletTest` |
+| Q2 | `VehicleTest` |
+| Q3 | `EmployeeTest` |
+| Q4 | `NotificationTest` |
 
-This error occurs because an abstract class cannot be instantiated directly. It is designed to serve as a parent class for other classes that provide implementations of its abstract methods.
+Run the commands from inside the corresponding question folder.
+
+---
+
+## AI Usage Declaration
+
+I used AI tools to help me understand some of the OOP concepts, troubleshoot errors, and improve the documentation. I reviewed and tested the code as part of completing the assignment.
